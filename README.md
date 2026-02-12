@@ -56,4 +56,24 @@ This project helps recruiters and students quickly evaluate resumes by generatin
 ---
 
 ## 📂 Project Structure
+AI-Based-Resume-Analyzer
+│
+├── ai-engine (FastAPI + ML)
+│ ├── main.py
+│ ├── resume_parser.py
+│ ├── ats_score.py
+│ ├── job_matcher.py
+│ ├── skill_gap.py
+│ ├── grammar.py
+│
+├── resumeanalyzer (Spring Boot)
+│ ├── controller
+│ ├── service
+│ ├── model
+│ ├── application.properties
+│
+└── README.md
+
+
+
 
