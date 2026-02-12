@@ -1,0 +1,14 @@
+John Doe
+Software Engineer
+
+Experience:
+- Developed Python applications
+- Worked with Java frameworks
+
+Skills:
+- Python
+- Java
+- Spring Boot
+
+Education:
+- Bachelor's in Computer Science
