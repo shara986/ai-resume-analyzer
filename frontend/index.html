@@ -1,13 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Resume Analyzer</title>
+    <title>ResumeIntel | AI Recruitment Intelligence</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Poppins:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
-    <h1>AI-Based Resume Analyzer</h1>
-    <p>Upload your resume for analysis.</p>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            Resume<span>Intel</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a id="auth-link" href="login.html" class="btn-secondary nav-signin">Sign In</a></li>
+            <li><button id="logout-btn" class="btn-secondary nav-signin" style="display:none;">Logout</button></li>
+        </ul>
+    </nav>
+
+    <section class="hero-wrap">
+        <header class="hero hero-container hero-alt">
+        <div class="hero-content">
+            <span class="badge hero-badge">Talent Intelligence Platform</span>
+            <h1>Hire With Confidence. <span class="hero-highlight">Advance With Clarity.</span></h1>
+            <p>ResumeIntel unifies ATS scoring, explainable benchmarks, and growth roadmaps to help recruiters decide
+                faster and candidates improve smarter.</p>
+            <div class="hero-btns">
+                <a href="#features" class="btn-primary">View Capabilities <i class="fas fa-arrow-right"></i></a>
+                <a href="contact.html" class="btn-secondary">Talk to Sales</a>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric-pill">
+                    <span>Avg review time</span>
+                    <strong>2.1 min</strong>
+                </div>
+                <div class="metric-pill">
+                    <span>Benchmark coverage</span>
+                    <strong>8-12 wk plans</strong>
+                </div>
+                <div class="metric-pill">
+                    <span>Fairness guardrails</span>
+                    <strong>Keyword integrity</strong>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="three-d-scene pro-3d" aria-label="3D AI dashboard model">
+                <div class="model-orbit"></div>
+                <div class="model-card model-back">
+                    <div class="model-header"></div>
+                    <div class="model-lines">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="model-card model-mid">
+                    <div class="model-header"></div>
+                    <div class="model-bars">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="model-card model-front model-pro">
+                    <div class="model-top">
+                        <div class="dot-group"><span></span><span></span><span></span></div>
+                        <div class="score-pill">87% Fit</div>
+                    </div>
+                    <div class="pro-score">
+                        <div class="pro-ring"><span>82</span></div>
+                        <div>
+                            <h4>ATS Score</h4>
+                            <p>Benchmark: 70 | Top 10%: 88</p>
+                        </div>
+                    </div>
+                    <div class="pro-bars">
+                        <div>
+                            <span>Skill Match</span>
+                            <i style="width:84%"></i>
+                        </div>
+                        <div>
+                            <span>Experience</span>
+                            <i style="width:76%"></i>
+                        </div>
+                        <div>
+                            <span>Resume Quality</span>
+                            <i style="width:68%"></i>
+                        </div>
+                    </div>
+                    <div class="pro-footer">
+                        <span>Growth Plan Ready</span>
+                        <button class="btn-secondary btn-small">Preview</button>
+                    </div>
+                </div>
+                <div class="model-shadow"></div>
+            </div>
+        </div>
+        </header>
+    </section>
+
+    <section class="trust-bar reveal">
+        <div class="container-tight">
+            <div class="trust-flex">
+                <div class="trust-item"><i class="fas fa-shield-check"></i> Fairness Safeguards</div>
+                <div class="trust-item"><i class="fas fa-bolt"></i> Explainable Scoring</div>
+                <div class="trust-item"><i class="fas fa-microchip"></i> Benchmark Intelligence</div>
+                <div class="trust-item"><i class="fas fa-globe"></i> Role-Based Insights</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section reveal">
+        <div class="container-tight">
+            <div class="section-header">
+                <h2>Recruiter-Ready Intelligence</h2>
+                <p>Everything you need to evaluate, benchmark, and grow talent in one unified workspace.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+                    <h3>Benchmark Comparison</h3>
+                    <p>Compare candidates against industry baselines, top 10% profiles, and percentile rankings.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-shield"></i></div>
+                    <h3>Fairness Signals</h3>
+                    <p>Keyword stuffing detection and integrity checks keep evaluations balanced and trustworthy.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-map-signs"></i></div>
+                    <h3>Growth Roadmaps</h3>
+                    <p>Deliver structured 8-12 week improvement plans tailored to target roles and gaps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section reveal">
+        <div class="container-tight">
+            <div class="section-header">
+                <h2>Built for Hiring Teams</h2>
+                <p>Move from screening to decision with transparent scoring and clear next steps.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <h4>Ingest</h4>
+                    <p>Upload resumes and match them to job descriptions or roles.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">2</div>
+                    <h4>Score</h4>
+                    <p>ATS scoring with explainable breakdowns across core dimensions.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">3</div>
+                    <h4>Benchmark</h4>
+                    <p>Compare against industry averages and top candidate benchmarks.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">4</div>
+                    <h4>Advance</h4>
+                    <p>Share roadmaps and interview prep to accelerate readiness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <div class="container-tight cta-card">
+            <div>
+                <h2>Ready to benchmark your hiring pipeline?</h2>
+                <p>Get a guided walkthrough of Recruiter Analytics and Candidate Intelligence.</p>
+            </div>
+            <div class="hero-btns">
+                <a href="contact.html" class="btn-primary">Request Demo</a>
+                <a href="about.html" class="btn-secondary">Meet the Team</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container-tight site-footer">
+        <div class="logo footer-brand">
+            Resume<span>Intel</span>
+        </div>
+        <p class="footer-copy">(c) 2026 ResumeIntel AI. SOC2 Level 2 Compliant.</p>
+    </footer>
+
+    <script src="auth.js?v=20260226-2"></script>
+    <script src="script.js?v=20260226-2"></script>
+    <script>
+        // Mobile navigation
+        const navToggle = document.getElementById("nav-toggle");
+        const primaryNav = document.getElementById("primary-nav");
+        if (navToggle && primaryNav) {
+            navToggle.addEventListener("click", () => {
+                const isOpen = primaryNav.classList.toggle("open");
+                navToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        // Simple Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+
+        // Auth-aware navbar state
+        const authLink = document.getElementById("auth-link");
+        const logoutBtn = document.getElementById("logout-btn");
+        const role = localStorage.getItem("auth_role");
+        const token = localStorage.getItem("auth_token");
+
+        if (role && token) {
+            authLink.textContent = role === "candidate" ? "Candidate Dashboard" : "Recruiter Dashboard";
+            authLink.href = role === "candidate" ? "candidate-dashboard.html" : "recruiter-dashboard.html";
+            logoutBtn.style.display = "inline-block";
+        }
+
+        logoutBtn.addEventListener("click", () => {
+            clearSession();
+            window.location.href = "index.html";
+        });
+    </script>
 </body>
+
 </html>

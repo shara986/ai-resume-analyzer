@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Upload | ResumeIntel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="upload-page">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            Resume<span>Intel</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="comparison.html">Comparison</a></li>
+            <li><a href="interview.html">Interview Prep</a></li>
+            <li><a href="admin.html">Analytics</a></li>
+            <li><a href="login.html" class="btn-secondary nav-signin">Sign In</a></li>
+        </ul>
+    </nav>
+
+    <section class="upload-hero container-tight">
+        <span class="badge upload-badge">Resume Intelligence Audit</span>
+        <h1>Upload Resume and Run AI Evaluation</h1>
+        <p>
+            Drop your resume, add target job description, and get ATS score, skill match, and actionable recommendations in seconds.
+        </p>
+    </section>
+
+    <section class="container-tight upload-shell">
+        <div class="upload-main-card">
+            <div class="upload-grid">
+                <article class="upload-panel">
+                    <h3>Resume File</h3>
+                    <div class="drop-zone upload-drop-zone" id="drop-zone">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h4>Drag and drop resume here</h4>
+                        <p>or <span class="browse-text" onclick="document.getElementById('resumeInput').click()">browse files</span></p>
+                        <input type="file" id="resumeInput" hidden accept=".pdf">
+                        <small>Supported format: PDF</small>
+                        <div id="file-info" class="file-info hidden"></div>
+                    </div>
+                </article>
+
+                <article class="upload-panel">
+                    <h3>Target Job Description</h3>
+                    <textarea id="job-description" class="upload-textarea" placeholder="Paste job requirements, responsibilities, and preferred skills..."></textarea>
+                    <p class="upload-hint">Tip: add at least 50 characters for better matching quality.</p>
+                </article>
+            </div>
+
+            <div class="upload-actions">
+                <button id="analyze-btn" class="btn-primary upload-analyze-btn">
+                    <i class="fas fa-microchip"></i> Run AI Evaluation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container-tight site-footer">
+        <div class="logo footer-brand">
+            Resume<span>Intel</span>
+        </div>
+        <p class="footer-copy">© 2026 ResumeIntel AI. Built for modern recruitment teams.</p>
+    </footer>
+
+    <script src="script.js?v=20260226-1"></script>
+</body>
+
+</html>

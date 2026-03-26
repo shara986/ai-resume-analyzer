@@ -14,7 +14,7 @@ public class PythonService {
 
     public String analyzeResume(File file, String jobDescription){
 
-        String pythonUrl = "http://127.0.0.1:9000/analyze";
+        String pythonUrl = "http://127.0.0.1:9001/analyze";
 
         RestTemplate restTemplate = new RestTemplate();
 

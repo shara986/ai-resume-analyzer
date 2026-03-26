@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | ResumeIntel</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-main recruiter-shell">
+    <div class="recruiter-layout">
+        <aside class="recruiter-sidebar">
+            <div class="sidebar-brand">Resume<span>Intel</span></div>
+            <nav class="sidebar-nav">
+                <a class="active" href="recruiter-dashboard.html">Dashboard</a>
+                <a href="recruiter-setup.html">Company Profile</a>
+                <a href="admin.html">Legacy Analytics</a>
+                <button id="logoutBtn" class="btn-secondary sidebar-logout">Logout</button>
+            </nav>
+        </aside>
+
+        <main class="recruiter-main">
+            <header class="recruiter-topbar">
+                <div>
+                    <h1>Recruiter Analytics</h1>
+                    <p>Welcome back, <span id="userName">Recruiter</span>. Review rankings and hiring trends.</p>
+                </div>
+                <div class="topbar-actions">
+                    <a href="recruiter-setup.html" class="btn-secondary">Manage Company</a>
+                    <label class="refresh-toggle">
+                        <input type="checkbox" id="autoRefreshToggle">
+                        Auto refresh
+                    </label>
+                </div>
+            </header>
+            <div id="apiStatus" class="api-status hidden"></div>
+
+            <section>
+                <div class="section-title">Summary Metrics</div>
+                <div class="metric-grid" id="metricGrid">
+                    <div class="metric-card">
+                        <h4>Total Resumes</h4>
+                        <div class="value" id="metricJobs">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Average ATS Score</h4>
+                        <div class="value" id="metricAnalyzed">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Eligible Candidates</h4>
+                        <div class="value" id="metricAvg">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Top Skill Gap</h4>
+                        <div class="value" id="metricEligible">None</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Resume Results</div>
+                <div class="upload-inline">
+                    <div class="upload-fields">
+                        <div>
+                            <label class="input-label" for="roleName">New Job Role</label>
+                            <input id="roleName" type="text" placeholder="e.g. Data Analyst">
+                        </div>
+                        <div class="upload-span-2">
+                            <label class="input-label" for="roleDescription">Job Description</label>
+                            <textarea id="roleDescription" rows="3" placeholder="Paste the job description for accurate matching."></textarea>
+                        </div>
+                    </div>
+                    <div class="upload-actions-inline">
+                        <button id="createRoleBtn" class="btn-secondary btn-small">Create Job Role</button>
+                        <span id="roleStatus" class="upload-status"></span>
+                    </div>
+                </div>
+                <div class="upload-inline">
+                    <div class="upload-fields">
+                        <div>
+                            <label class="input-label" for="candidateName">Candidate Name</label>
+                            <input id="candidateName" type="text" placeholder="Enter candidate name">
+                        </div>
+                        <div>
+                            <label class="input-label" for="jobRoleSelect">Job Role</label>
+                            <select id="jobRoleSelect">
+                                <option value="">Select role</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="input-label" for="resumeFile">Resume PDF</label>
+                            <input id="resumeFile" type="file" accept=".pdf">
+                        </div>
+                    </div>
+                    <div class="upload-actions-inline">
+                        <button id="analyzeResumeBtn" class="btn-primary btn-small">Analyze Resume</button>
+                        <span id="uploadStatus" class="upload-status"></span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Candidate</th>
+                                <th>Job Role</th>
+                                <th>ATS</th>
+                                <th>Eligibility</th>
+                                <th>Skill Match</th>
+                                <th>Experience</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Candidate Comparison</div>
+                <div class="compare-controls">
+                    <p>Select 2–3 candidates to compare performance and skill gaps.</p>
+                    <button id="compareBtn" class="btn-primary btn-small">Compare</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table compare-table">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>ATS</th>
+                                <th>Skill Match</th>
+                                <th>Experience</th>
+                                <th>Missing Skills</th>
+                                <th>Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonBody">
+                            <tr><td colspan="6" class="empty-row">Select candidates to compare.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="recommend-grid content-gap" id="comparisonSummary"></div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Analytics</div>
+                <div class="analytics-grid">
+                    <div class="dashboard-card">
+                        <h3>Score Distribution</h3>
+                        <canvas id="chartScoreDistribution" height="140"></canvas>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Top Missing Skills</h3>
+                        <canvas id="chartMissingSkills" height="140"></canvas>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Monthly Resume Trend</h3>
+                        <canvas id="chartMonthlyTrend" height="140"></canvas>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Role Match Popularity</h3>
+                        <canvas id="chartRolePopularity" height="140"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="auth.js?v=20260227-1"></script>
+    <script src="recruiter-dashboard.js?v=20260227-1"></script>
+</body>
+
+</html>

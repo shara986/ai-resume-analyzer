@@ -3,3 +3,12 @@ uvicorn
 python-multipart
 pdfplumber
 textblob
+scikit-learn
+pandas
+nltk
+sqlalchemy
+passlib[bcrypt]
+python-jose[cryptography]
+pydantic-settings
+python-dotenv
+spacy

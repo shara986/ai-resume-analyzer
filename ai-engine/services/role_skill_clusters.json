@@ -1,0 +1,18 @@
+[
+  {
+    "role": "Data Analyst",
+    "skills": ["Python", "SQL", "Excel", "Statistics", "Power BI"]
+  },
+  {
+    "role": "ML Engineer",
+    "skills": ["Python", "TensorFlow", "PyTorch", "Deep Learning", "Model Deployment"]
+  },
+  {
+    "role": "Backend Developer",
+    "skills": ["Node.js", "Express", "Database", "REST API", "Authentication"]
+  },
+  {
+    "role": "Frontend Developer",
+    "skills": ["HTML", "CSS", "JavaScript", "React", "UI Design"]
+  }
+]

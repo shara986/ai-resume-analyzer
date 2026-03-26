@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard | ResumeIntel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-main">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Resume<span>Intel</span></a>
+        <ul class="nav-links">
+            <li><a href="candidate-dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="candidate-profile.html">Profile</a></li>
+            <li><button id="logoutBtn" class="btn-secondary nav-signin">Logout</button></li>
+        </ul>
+    </nav>
+
+    <main class="container-tight" style="padding:32px 0;display:grid;gap:20px;">
+        <section class="saas-card">
+            <h1 style="font-size:1.5rem;font-weight:900;">Resume Analysis Workspace</h1>
+            <p style="color:#64748B;margin-top:8px;">Upload resume, pick a job or add manual job description, then run ATS scoring.</p>
+
+            <form id="analysisForm" style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Resume (PDF/DOCX, max 5MB)</label>
+                    <input id="resumeFile" type="file" accept=".pdf,.docx" required
+                        style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;">
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Available Job Posts</label>
+                    <select id="jobSelect"
+                        style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;">
+                        <option value="">Manual Job Description</option>
+                    </select>
+                </div>
+                <div style="grid-column:1 / span 2;">
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Manual Job Description (optional when job selected)</label>
+                    <textarea id="manualJD" rows="6" placeholder="Paste job description here if not selecting a posted job..."
+                        style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;"></textarea>
+                </div>
+                <div style="grid-column:1 / span 2;display:flex;justify-content:flex-end;gap:10px;">
+                    <button id="runBtn" type="submit" class="btn-primary">Upload & Analyze</button>
+                </div>
+            </form>
+            <p id="statusMsg" style="margin-top:12px;font-size:12px;font-weight:700;"></p>
+        </section>
+
+        <section class="saas-card">
+            <h2 style="font-size:1.1rem;font-weight:900;">Analysis History</h2>
+            <div id="historyList" style="margin-top:12px;display:grid;gap:10px;"></div>
+        </section>
+    </main>
+
+    <script src="auth.js?v=20260226-4"></script>
+    <script>
+        if (!requireRole("candidate")) {
+            throw new Error("Unauthorized");
+        }
+
+        const statusMsg = document.getElementById("statusMsg");
+        const historyList = document.getElementById("historyList");
+        const jobSelect = document.getElementById("jobSelect");
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            clearSession();
+            window.location.href = "login.html";
+        });
+
+        function setStatus(message, ok = false) {
+            statusMsg.textContent = message;
+            statusMsg.style.color = ok ? "#16A34A" : "#DC2626";
+        }
+
+        async function loadJobs() {
+            try {
+                const jobs = await authenticatedRequest("/job/list");
+                jobs.forEach((job) => {
+                    const option = document.createElement("option");
+                    option.value = String(job.job_id);
+                    option.textContent = `${job.job_title} (${job.experience_required}y)`;
+                    jobSelect.appendChild(option);
+                });
+            } catch (err) {
+                setStatus(`Could not load jobs: ${err.message}`);
+            }
+        }
+
+        async function loadHistory() {
+            try {
+                const history = await authenticatedRequest("/candidate/analysis-history");
+                historyList.innerHTML = "";
+                if (!history.length) {
+                    historyList.innerHTML = "<p style='color:#64748B;font-size:13px;'>No analysis records found.</p>";
+                    return;
+                }
+                history.forEach((item) => {
+                    const card = document.createElement("div");
+                    card.className = "dashboard-card";
+                    card.style.padding = "14px";
+                    card.innerHTML = `
+                        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+                            <div>
+                                <div style="font-weight:800;color:#0F172A;">${item.job_title}</div>
+                                <div style="font-size:12px;color:#64748B;">${new Date(item.created_at).toLocaleString()}</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <span style="font-weight:900;color:#2563EB;">${item.ats_score}%</span>
+                                <a href="result-page.html?analysis_id=${item.analysis_id}" class="btn-secondary nav-signin" style="text-decoration:none;">View</a>
+                            </div>
+                        </div>
+                    `;
+                    historyList.appendChild(card);
+                });
+            } catch (err) {
+                historyList.innerHTML = `<p style='color:#DC2626;font-size:13px;'>${err.message}</p>`;
+            }
+        }
+
+        document.getElementById("analysisForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            setStatus("");
+
+            const file = document.getElementById("resumeFile").files[0];
+            if (!file) {
+                setStatus("Please upload a resume file.");
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                setStatus("Resume exceeds 5MB size limit.");
+                return;
+            }
+
+            const uploadData = new FormData();
+            uploadData.append("file", file);
+
+            try {
+                await authenticatedRequest("/resume/upload", "POST", uploadData, true);
+            } catch (err) {
+                setStatus(`Upload failed: ${err.message}`);
+                return;
+            }
+
+            const selectedJob = jobSelect.value;
+            const manualJD = document.getElementById("manualJD").value.trim();
+            const analyzeData = new FormData();
+            if (selectedJob) {
+                analyzeData.append("job_id", selectedJob);
+            }
+            if (manualJD) {
+                analyzeData.append("job_description", manualJD);
+            }
+
+            try {
+                const result = await authenticatedRequest("/resume/analyze", "POST", analyzeData, true);
+                setStatus("Analysis completed successfully.", true);
+                window.location.href = `result-page.html?analysis_id=${result.analysis_id}`;
+            } catch (err) {
+                setStatus(`Analysis failed: ${err.message}`);
+            }
+        });
+
+        loadJobs();
+        loadHistory();
+    </script>
+</body>
+
+</html>

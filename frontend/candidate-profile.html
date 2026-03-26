@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile | ResumeIntel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-main">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Resume<span>Intel</span></a>
+        <ul class="nav-links">
+            <li><a href="candidate-profile.html" class="active">Complete Profile</a></li>
+            <li><button id="logoutBtn" class="btn-secondary nav-signin">Logout</button></li>
+        </ul>
+    </nav>
+
+    <main class="container-tight" style="padding:36px 0;">
+        <section class="saas-card" style="max-width:920px;margin:0 auto;">
+            <h1 style="font-size:1.5rem;font-weight:900;">Complete Your Profile</h1>
+            <p style="color:#64748B;margin-top:8px;">Add candidate details before using dashboard features.</p>
+
+            <form id="candidateProfileForm" style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Phone</label>
+                    <input id="phone" type="text" placeholder="+1 555-123-4567" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Experience (Years)</label>
+                    <input id="experience" type="number" min="0" step="0.5" placeholder="2" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div style="grid-column:1 / span 2;">
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Education</label>
+                    <input id="education" type="text" placeholder="B.Tech in Computer Science" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div style="grid-column:1 / span 2;">
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Skills (comma separated)</label>
+                    <input id="skills" type="text" placeholder="Python, SQL, FastAPI" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div style="grid-column:1 / span 2;">
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Resume (PDF)</label>
+                    <input id="resume" type="file" accept=".pdf" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;">
+                </div>
+                <div style="grid-column:1 / span 2;display:flex;gap:12px;justify-content:flex-end;">
+                    <button type="submit" class="btn-primary">Save Profile</button>
+                    <a href="candidate-dashboard.html" class="btn-secondary nav-signin" style="text-decoration:none;display:inline-flex;align-items:center;">Go to Dashboard</a>
+                </div>
+            </form>
+            <p id="statusMsg" style="margin-top:12px;font-size:12px;font-weight:700;"></p>
+        </section>
+    </main>
+
+    <script src="auth.js?v=20260226-3"></script>
+    <script>
+        if (!requireRole("candidate")) {
+            throw new Error("Unauthorized");
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            clearSession();
+            window.location.href = "login.html";
+        });
+
+        async function preloadProfile() {
+            try {
+                const profile = await authenticatedRequest("/candidate/profile", "GET");
+                document.getElementById("phone").value = profile.phone || "";
+                document.getElementById("education").value = profile.education || "";
+                document.getElementById("experience").value = profile.experience_years ?? "";
+                document.getElementById("skills").value = (profile.skills || []).join(", ");
+            } catch (_) {
+                // profile might be empty initially
+            }
+        }
+
+        document.getElementById("candidateProfileForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const status = document.getElementById("statusMsg");
+            status.textContent = "";
+            status.style.color = "#DC2626";
+
+            const skills = document.getElementById("skills").value
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            const formData = new FormData();
+            formData.append("phone", document.getElementById("phone").value.trim());
+            formData.append("education", document.getElementById("education").value.trim());
+            formData.append("experience_years", document.getElementById("experience").value || "0");
+            formData.append("skills", JSON.stringify(skills));
+            const resumeFile = document.getElementById("resume").files[0];
+            if (resumeFile) {
+                formData.append("resume", resumeFile);
+            }
+
+            try {
+                await authenticatedRequest("/candidate/profile", "PUT", formData, true);
+                status.style.color = "#16A34A";
+                status.textContent = "Profile saved successfully.";
+            } catch (error) {
+                status.textContent = error.message || "Failed to save profile.";
+            }
+        });
+
+        preloadProfile();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ResumeIntel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+</head>
+
+<body class="bg-main" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <main class="saas-card" style="width:100%;max-width:440px;">
+        <div style="text-align:center;margin-bottom:24px;">
+            <a href="index.html" class="logo" style="justify-content:center;">Resume<span>Intel</span></a>
+            <h1 style="font-size:1.5rem;font-weight:900;margin-top:14px;">Platform Login</h1>
+            <p style="color:#64748B;">Sign in to continue to your workspace.</p>
+        </div>
+
+        <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;">
+            <label style="font-size:12px;font-weight:700;color:#334155;">Email</label>
+            <input id="email" type="email" required placeholder="name@company.com"
+                style="padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+
+            <label style="font-size:12px;font-weight:700;color:#334155;">Password</label>
+            <input id="password" type="password" required minlength="8" placeholder="Enter password"
+                style="padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+
+            <button type="submit" class="btn-primary" style="width:100%;margin-top:8px;">Login</button>
+            <p id="errorMsg" style="display:none;color:#DC2626;font-size:12px;font-weight:700;"></p>
+        </form>
+
+        <p style="margin-top:18px;font-size:12px;color:#64748B;text-align:center;">
+            New here? <a href="signup.html" style="font-weight:800;color:#2563EB;text-decoration:none;">Create account</a>
+        </p>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        const savedRole = localStorage.getItem("auth_role");
+        const savedToken = localStorage.getItem("auth_token");
+        if (savedRole && savedToken) {
+            redirectByRole(savedRole);
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errorEl = document.getElementById("errorMsg");
+            errorEl.style.display = "none";
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            try {
+                const data = await apiRequest("/login", { email, password });
+                setSession(data);
+                redirectByRole(data.role);
+            } catch (error) {
+                errorEl.textContent = error.message || "Login failed.";
+                errorEl.style.display = "block";
+            }
+        });
+    </script>
+</body>
+
+</html>

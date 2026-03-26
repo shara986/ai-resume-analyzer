@@ -1,0 +1,90 @@
+{
+  "Data Analyst": {
+    "technical": [
+      "Explain normalization in relational databases.",
+      "What is the difference between INNER JOIN and LEFT JOIN?",
+      "Explain p-value in statistics.",
+      "What is overfitting and how can you reduce it?",
+      "Write a SQL query to find top 5 salaries by department.",
+      "How do you handle missing values in a dataset?",
+      "What is the difference between mean and median?"
+    ],
+    "behavioral": [
+      "Describe a challenging data project you worked on.",
+      "How do you handle tight deadlines with incomplete data?",
+      "Tell me about a time you solved a complex problem.",
+      "How do you communicate technical findings to non-technical teams?"
+    ],
+    "scenario": [
+      "How would you clean messy real-world data from multiple sources?",
+      "If a model accuracy drops suddenly, what steps would you take?",
+      "How would you validate whether a KPI dashboard is trustworthy?"
+    ]
+  },
+  "ML Engineer": {
+    "technical": [
+      "Explain bias-variance tradeoff in machine learning.",
+      "How does gradient descent work?",
+      "What are the differences between TensorFlow and PyTorch?",
+      "How do you evaluate classification models beyond accuracy?",
+      "How would you deploy a trained model to production?",
+      "How do you prevent data leakage in ML pipelines?",
+      "What is feature engineering and why is it important?"
+    ],
+    "behavioral": [
+      "Tell me about a time your model failed in production.",
+      "How do you prioritize between model performance and delivery speed?",
+      "Describe a conflict with a product team and how you handled it.",
+      "How do you keep up with rapidly changing ML tooling?"
+    ],
+    "scenario": [
+      "If your model performance degrades over time, how do you investigate?",
+      "How would you build an end-to-end recommendation system MVP?",
+      "A stakeholder requests impossible model accuracy; what do you do?"
+    ]
+  },
+  "Backend Developer": {
+    "technical": [
+      "Explain REST API versioning strategies.",
+      "What is the difference between authentication and authorization?",
+      "How do you design database indexes for high-traffic APIs?",
+      "What are transactions and why do they matter?",
+      "How would you secure JWT-based APIs?",
+      "Explain idempotency in backend systems.",
+      "How do you handle race conditions in concurrent requests?"
+    ],
+    "behavioral": [
+      "Describe a production outage you helped resolve.",
+      "How do you estimate backend work under uncertainty?",
+      "Tell me about a time you improved API performance.",
+      "How do you collaborate with frontend teams on contracts?"
+    ],
+    "scenario": [
+      "How would you design a scalable URL shortener service?",
+      "An API latency suddenly doubles. What is your investigation plan?",
+      "How would you migrate a monolith endpoint to microservices safely?"
+    ]
+  },
+  "Frontend Developer": {
+    "technical": [
+      "What is the virtual DOM and how does it improve rendering?",
+      "How do you optimize React component re-renders?",
+      "Explain differences between CSS Grid and Flexbox.",
+      "How do you manage application state in large frontends?",
+      "What are key web accessibility practices?",
+      "How do you debug performance bottlenecks in browser apps?",
+      "What is code splitting and when would you use it?"
+    ],
+    "behavioral": [
+      "Describe a UI project with conflicting stakeholder feedback.",
+      "How do you handle tight release deadlines with quality expectations?",
+      "Tell me about a time you improved user experience measurably.",
+      "How do you coordinate with backend developers during integration?"
+    ],
+    "scenario": [
+      "A page becomes slow after adding new components. What do you do?",
+      "How would you design a reusable component library for a team?",
+      "How would you improve accessibility on an existing product?"
+    ]
+  }
+}

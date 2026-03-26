@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Detail | ResumeIntel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-main recruiter-shell">
+    <div class="recruiter-layout">
+        <aside class="recruiter-sidebar">
+            <div class="sidebar-brand">Resume<span>Intel</span></div>
+            <nav class="sidebar-nav">
+                <a href="recruiter-dashboard.html">Dashboard</a>
+                <a href="recruiter-setup.html">Company Profile</a>
+                <a href="admin.html">Legacy Analytics</a>
+                <button id="logoutBtn" class="btn-secondary sidebar-logout">Logout</button>
+            </nav>
+        </aside>
+
+        <main class="recruiter-main">
+            <header class="recruiter-topbar">
+                <div>
+                    <h1>Candidate Detail</h1>
+                    <p id="candidateSubtitle">Loading candidate profile...</p>
+                </div>
+                <div class="topbar-actions">
+                    <a href="recruiter-dashboard.html" class="btn-secondary">Back to Dashboard</a>
+                </div>
+            </header>
+
+            <section>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <h4>ATS Score</h4>
+                        <div class="value" id="detailScore">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Eligibility</h4>
+                        <div class="value" id="detailEligibility">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Job Role</h4>
+                        <div class="value" id="detailRole">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Experience</h4>
+                        <div class="value" id="detailExperience">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Score Breakdown</div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdownBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Career Recommendations</div>
+                <div id="careerList" class="recommend-grid"></div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Missing Skills</div>
+                <div id="missingSkills" class="tag-list"></div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Interview Questions (Optional)</div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Questions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="questionBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Growth Roadmap (Optional)</div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Roadmap Snapshot</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roadmapBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-split">
+                <div class="section-title">Resume Preview</div>
+                <div class="resume-box" id="resumePreview">Resume text not available.</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="auth.js?v=20260227-1"></script>
+    <script src="recruiter-candidate.js?v=20260227-1"></script>
+</body>
+
+</html>

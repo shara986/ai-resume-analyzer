@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#F9FAFB] min-h-screen text-slate-900 font-body antialiased;
+  }
+}
+
+@theme {
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --color-brand: #2563EB;
+  --color-brand-hover: #1D4ED8;
+}
+
+@layer components {
+
+  /* SaaS Dashboard Card */
+  .saas-card {
+    @apply bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden;
+  }
+
+  /* Professional Buttons */
+  .btn-primary {
+    @apply bg-brand hover:bg-brand-hover text-white font-semibold py-2 px-4 rounded-md transition-all duration-200 shadow-sm active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-2 px-4 rounded-md transition-all duration-200;
+  }
+
+  /* Modern Table */
+  .saas-table {
+    @apply w-full text-sm text-left;
+  }
+
+  .saas-table thead {
+    @apply bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[11px] tracking-wider;
+  }
+
+  .saas-table th {
+    @apply px-6 py-4;
+  }
+
+  .saas-table td {
+    @apply px-6 py-4 border-b border-slate-100;
+  }
+
+  /* Badges */
+  .badge-eligible {
+    @apply bg-green-100 text-green-700 px-3 py-1 rounded-full text-[12px] font-bold;
+  }
+
+  .badge-not-eligible {
+    @apply bg-red-100 text-red-700 px-3 py-1 rounded-full text-[12px] font-bold;
+  }
+
+  .badge-partial {
+    @apply bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-[12px] font-bold;
+  }
+
+  /* Utility Spacing */
+  .container-tight {
+    @apply max-w-6xl mx-auto px-4;
+  }
+}

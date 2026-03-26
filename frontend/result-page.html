@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Intelligence Report | ResumeIntel</title>
+    <link rel="stylesheet" href="result.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="result-page">
+    <nav class="result-navbar">
+        <div class="nav-brand">
+            <span class="brand-icon"><i class="fas fa-brain"></i></span>
+            <span class="brand-text">Resume<span>Intel</span></span>
+        </div>
+        <div class="nav-actions">
+            <button id="export-btn" class="btn-export">
+                <i class="fas fa-download"></i> Export Report
+            </button>
+            <a href="candidate-dashboard.html" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="result-container">
+        <!-- SECTION 1: EXECUTIVE SUMMARY -->
+        <section class="section-executive">
+            <div class="section-header">
+                <span class="section-label">AI Career Intelligence Report</span>
+                <h1 class="section-title">Executive Summary</h1>
+            </div>
+            
+            <div class="executive-card">
+                <div class="executive-left">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="score-bg" cx="50" cy="50" r="45"/>
+                            <circle class="score-progress" id="score-progress" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <div class="score-value">
+                            <span id="ats-score">0</span>
+                            <span class="score-label">ATS Score</span>
+                        </div>
+                    </div>
+                    <div class="eligibility-badge" id="eligibility-badge">
+                        <span class="badge-icon"></span>
+                        <span class="badge-text">Loading...</span>
+                    </div>
+                </div>
+                
+                <div class="executive-right">
+                    <div class="executive-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Target Role</span>
+                            <span class="meta-value" id="target-role">--</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Analysis Date</span>
+                            <span class="meta-value" id="analysis-date">--</span>
+                        </div>
+                    </div>
+                    <div class="ai-summary" id="ai-summary">
+                        <div class="summary-icon"><i class="fas fa-robot"></i></div>
+                        <p class="summary-text">Loading your career intelligence report...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DETAILED SCORE BREAKDOWN -->
+        <section class="section-breakdown">
+            <div class="section-header">
+                <span class="section-label">Performance Metrics</span>
+                <h2 class="section-title">Detailed Score Breakdown</h2>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card" data-metric="skill-match">
+                    <div class="metric-header">
+                        <span class="metric-title">Skill Match</span>
+                        <span class="metric-value" id="skill-match-score">0%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="skill-match-fill"></div>
+                    </div>
+                    <p class="metric-feedback" id="skill-match-feedback">--</p>
+                    <span class="metric-status" id="skill-match-status">--</span>
+                </div>
+                
+                <div class="metric-card" data-metric="experience">
+                    <div class="metric-header">
+                        <span class="metric-title">Experience</span>
+                        <span class="metric-value" id="experience-score">0%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="experience-fill"></div>
+                    </div>
+                    <p class="metric-feedback" id="experience-feedback">--</p>
+                    <span class="metric-status" id="experience-status">--</span>
+                </div>
+                
+                <div class="metric-card" data-metric="projects">
+                    <div class="metric-header">
+                        <span class="metric-title">Projects</span>
+                        <span class="metric-value" id="project-score">0%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="project-fill"></div>
+                    </div>
+                    <p class="metric-feedback" id="project-feedback">--</p>
+                    <span class="metric-status" id="project-status">--</span>
+                </div>
+                
+                <div class="metric-card" data-metric="education">
+                    <div class="metric-header">
+                        <span class="metric-title">Education</span>
+                        <span class="metric-value" id="education-score">0%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="education-fill"></div>
+                    </div>
+                    <p class="metric-feedback" id="education-feedback">--</p>
+                    <span class="metric-status" id="education-status">--</span>
+                </div>
+                
+                <div class="metric-card" data-metric="quality">
+                    <div class="metric-header">
+                        <span class="metric-title">Resume Quality</span>
+                        <span class="metric-value" id="quality-score">0%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-fill" id="quality-fill"></div>
+                    </div>
+                    <p class="metric-feedback" id="quality-feedback">--</p>
+                    <span class="metric-status" id="quality-status">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CAREER PATHS -->
+        <section class="section-insights">
+            <div class="section-header">
+                <span class="section-label">Career Opportunities</span>
+                <h2 class="section-title">Recommended Career Paths</h2>
+            </div>
+            
+            <div class="career-grid" id="career-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: INTERVIEW QUESTIONS -->
+        <section class="section-breakdown">
+            <div class="section-header">
+                <span class="section-label">Interview Preparation</span>
+                <h2 class="section-title">Your Interview Questions</h2>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card" data-metric="technical">
+                    <div class="metric-header">
+                        <span class="metric-title">Technical Questions</span>
+                        <span class="metric-value" id="technical-count">0</span>
+                    </div>
+                    <ul class="insight-list" id="technical-list"></ul>
+                </div>
+                
+                <div class="metric-card" data-metric="behavioral">
+                    <div class="metric-header">
+                        <span class="metric-title">Behavioral Questions</span>
+                        <span class="metric-value" id="behavioral-count">0</span>
+                    </div>
+                    <ul class="insight-list" id="behavioral-list"></ul>
+                </div>
+                
+                <div class="metric-card" data-metric="scenario">
+                    <div class="metric-header">
+                        <span class="metric-title">Scenario-Based Questions</span>
+                        <span class="metric-value" id="scenario-count">0</span>
+                    </div>
+                    <ul class="insight-list" id="scenario-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CAREER GROWTH ROADMAP -->
+        <section class="section-roadmap">
+            <div class="section-header">
+                <span class="section-label">Your Journey</span>
+                <h2 class="section-title">Personalized Career Growth Roadmap</h2>
+            </div>
+            
+            <div class="roadmap-container">
+                <div class="roadmap-line"></div>
+                
+                <div class="roadmap-phases" id="roadmap-phases">
+                    <div class="roadmap-phase" data-phase="1">
+                        <div class="phase-marker">
+                            <span class="phase-number">1</span>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Skills to Learn</h4>
+                            <ul class="phase-items" id="phase1-items">
+                                <li>Loading...</li>
+                            </ul>
+                            <span class="phase-duration"><i class="fas fa-clock"></i> 4-6 weeks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-phase" data-phase="2">
+                        <div class="phase-marker">
+                            <span class="phase-number">2</span>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Practical Projects</h4>
+                            <ul class="phase-items" id="phase2-items">
+                                <li>Loading...</li>
+                            </ul>
+                            <span class="phase-duration"><i class="fas fa-clock"></i> 6-8 weeks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-phase" data-phase="3">
+                        <div class="phase-marker">
+                            <span class="phase-number">3</span>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Certifications</h4>
+                            <ul class="phase-items" id="phase3-items">
+                                <li>Loading...</li>
+                            </ul>
+                            <span class="phase-duration"><i class="fas fa-clock"></i> 4-6 weeks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-phase" data-phase="4">
+                        <div class="phase-marker">
+                            <span class="phase-number">4</span>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Job Ready</h4>
+                            <ul class="phase-items" id="phase4-items">
+                                <li>Update Resume</li>
+                                <li>Apply to Positions</li>
+                            </ul>
+                            <span class="phase-duration"><i class="fas fa-flag-checkered"></i> 2-4 weeks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INDUSTRY BENCHMARKS -->
+        <section class="section-benchmark">
+            <div class="section-header">
+                <span class="section-label">Industry Context</span>
+                <h2 class="section-title">How You Compare</h2>
+            </div>
+            
+            <div class="benchmark-cards">
+                <div class="benchmark-card">
+                    <div class="benchmark-icon"><i class="fas fa-user"></i></div>
+                    <span class="benchmark-label">Your Score</span>
+                    <span class="benchmark-value" id="bench-your">--</span>
+                </div>
+                <div class="benchmark-card">
+                    <div class="benchmark-icon"><i class="fas fa-industry"></i></div>
+                    <span class="benchmark-label">Industry Average</span>
+                    <span class="benchmark-value" id="bench-industry">--</span>
+                </div>
+                <div class="benchmark-card">
+                    <div class="benchmark-icon"><i class="fas fa-trophy"></i></div>
+                    <span class="benchmark-label">Top 10%</span>
+                    <span class="benchmark-value" id="bench-top">--</span>
+                </div>
+                <div class="benchmark-card highlight">
+                    <div class="benchmark-icon"><i class="fas fa-chart-line"></i></div>
+                    <span class="benchmark-label">Percentile Rank</span>
+                    <span class="benchmark-value" id="bench-percentile">--</span>
+                </div>
+            </div>
+        </section>
+        
+        <div id="error-msg" class="error-message" style="display: none;"></div>
+    </main>
+
+    <footer class="result-footer">
+        <p>Powered by <strong>ResumeIntel AI</strong> • Advanced Career Intelligence Platform</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="result-page.js"></script>
+</body>
+
+</html>

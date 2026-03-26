@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ResumeIntel AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Poppins:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-main">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            Resume<span>Intel</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container-tight" style="padding: 100px 0;">
+        <div class="analyze-grid" style="grid-template-columns: 1fr 1.5fr;">
+            <div class="space-y-8" style="padding-top: 40px;">
+                <h1 style="font-family: var(--font-heading); font-size: 3rem; font-weight: 900; line-height: 1.1;">Get
+                    in <span style="color: #2563EB;">Touch</span></h1>
+                <p style="color: #64748B; font-size: 1.125rem;">Enterprise-level support for your recruitment team.
+                    Let's optimize your talent pipeline together.</p>
+
+                <div style="margin-top: 48px;">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                        <i class="fas fa-envelope" style="color: #2563EB;"></i>
+                        <span style="font-weight: 600;">support@resumeintel.ai</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <i class="fas fa-location-dot" style="color: #2563EB;"></i>
+                        <span style="font-weight: 600;">Silicon Valley, CA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="saas-card">
+                <form onsubmit="event.preventDefault(); alert('Inquiry Sent to Registry.');"
+                    style="display: flex; flex-direction: column; gap: 24px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label
+                                style="display: block; font-size: 0.65rem; font-weight: 900; text-transform: uppercase; color: #64748B; margin-bottom: 8px;">Full
+                                Name</label>
+                            <input type="text" placeholder="Sharayu Patil"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem;">
+                        </div>
+                        <div>
+                            <label
+                                style="display: block; font-size: 0.65rem; font-weight: 900; text-transform: uppercase; color: #64748B; margin-bottom: 8px;">Organization</label>
+                            <input type="text" placeholder="Enterprise HQ"
+                                style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem;">
+                        </div>
+                    </div>
+                    <div>
+                        <label
+                            style="display: block; font-size: 0.65rem; font-weight: 900; text-transform: uppercase; color: #64748B; margin-bottom: 8px;">Message</label>
+                        <textarea placeholder="Tell us about your recruitment challenges..."
+                            style="width: 100%; min-height: 150px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Initialize Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

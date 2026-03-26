@@ -1,0 +1,24 @@
+STEP 1 — Make Sure Both Servers Are Running
+✔ Python
+
+Run inside ai-engine:
+
+python -m uvicorn main:app --port 9000
+
+Check:
+
+👉 Open browser:
+
+http://127.0.0.1:9000/docs
+
+If Swagger opens → ✅ GOOD.
+
+✔ Spring Boot
+
+Inside project folder:
+
+.\mvnw.cmd spring-boot:run
+
+Runs on:
+
+http://localhost:8080

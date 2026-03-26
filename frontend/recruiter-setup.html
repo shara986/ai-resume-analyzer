@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Setup | ResumeIntel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-main">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Resume<span>Intel</span></a>
+        <ul class="nav-links">
+            <li><a href="recruiter-setup.html" class="active">Company Setup</a></li>
+            <li><button id="logoutBtn" class="btn-secondary nav-signin">Logout</button></li>
+        </ul>
+    </nav>
+
+    <main class="container-tight" style="padding:36px 0;">
+        <section class="saas-card" style="max-width:920px;margin:0 auto;">
+            <h1 style="font-size:1.5rem;font-weight:900;">Company Setup</h1>
+            <p style="color:#64748B;margin-top:8px;">Complete recruiter profile before posting jobs.</p>
+
+            <form id="recruiterProfileForm" style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Company Name</label>
+                    <input id="company_name" type="text" required placeholder="Acme Technologies" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div>
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Designation</label>
+                    <input id="designation" type="text" required placeholder="Senior Recruiter" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div style="grid-column:1 / span 2;">
+                    <label style="font-size:12px;font-weight:700;color:#334155;">Company Website</label>
+                    <input id="company_website" type="url" placeholder="https://company.com" style="width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:8px;">
+                </div>
+                <div style="grid-column:1 / span 2;display:flex;gap:12px;justify-content:flex-end;">
+                    <button type="submit" class="btn-primary">Save Company Profile</button>
+                    <a href="recruiter-dashboard.html" class="btn-secondary nav-signin" style="text-decoration:none;display:inline-flex;align-items:center;">Go to Dashboard</a>
+                </div>
+            </form>
+            <p id="statusMsg" style="margin-top:12px;font-size:12px;font-weight:700;"></p>
+        </section>
+    </main>
+
+    <script src="auth.js?v=20260226-3"></script>
+    <script>
+        if (!requireRole("recruiter")) {
+            throw new Error("Unauthorized");
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            clearSession();
+            window.location.href = "login.html";
+        });
+
+        async function preloadProfile() {
+            try {
+                const profile = await authenticatedRequest("/recruiter/profile", "GET");
+                document.getElementById("company_name").value = profile.company_name || "";
+                document.getElementById("designation").value = profile.designation || "";
+                document.getElementById("company_website").value = profile.company_website || "";
+            } catch (_) {
+                // profile may be empty initially
+            }
+        }
+
+        document.getElementById("recruiterProfileForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const status = document.getElementById("statusMsg");
+            status.textContent = "";
+            status.style.color = "#DC2626";
+
+            const payload = {
+                company_name: document.getElementById("company_name").value.trim(),
+                company_website: document.getElementById("company_website").value.trim(),
+                designation: document.getElementById("designation").value.trim()
+            };
+
+            try {
+                await authenticatedRequest("/recruiter/profile", "PUT", payload);
+                status.style.color = "#16A34A";
+                status.textContent = "Company profile saved successfully.";
+            } catch (error) {
+                status.textContent = error.message || "Failed to save company profile.";
+            }
+        });
+
+        preloadProfile();
+    </script>
+</body>
+
+</html>

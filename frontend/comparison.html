@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Comparison | ResumeIntel AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Poppins:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-main">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            Resume<span>Intel</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="comparison.html" class="active">Comparison</a></li>
+            <li><a href="interview.html">Interview Prep</a></li>
+            <li><a href="admin.html">Analytics</a></li>
+        </ul>
+    </nav>
+
+    <main class="container-tight" style="padding: 60px 0;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900;">Resume Comparison <span
+                    style="color: #2563EB;">Delta</span></h1>
+            <p style="color: #64748B;">Execute an A/B intelligence audit to identify the superior candidate artifact.
+            </p>
+        </div>
+
+        <div class="analyze-grid">
+            <div class="saas-card">
+                <h3
+                    style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; margin-bottom: 16px; color: #2563EB;">
+                    Artifact A</h3>
+                <div class="drop-zone" id="drop-zone-a" style="padding: 40px 20px; cursor: pointer;">
+                    <i class="fas fa-file-pdf" style="font-size: 2rem; color: #CBD5E1; margin-bottom: 12px;"></i>
+                    <p id="info-a" style="font-size: 11px; font-weight: 700; color: #64748B;">UPLOAD RESUME A</p>
+                    <input type="file" id="file-a" hidden accept=".pdf">
+                </div>
+            </div>
+            <div class="saas-card">
+                <h3
+                    style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; margin-bottom: 16px; color: #2563EB;">
+                    Artifact B</h3>
+                <div class="drop-zone" id="drop-zone-b" style="padding: 40px 20px; cursor: pointer;">
+                    <i class="fas fa-file-pdf" style="font-size: 2rem; color: #CBD5E1; margin-bottom: 12px;"></i>
+                    <p id="info-b" style="font-size: 11px; font-weight: 700; color: #64748B;">UPLOAD RESUME B</p>
+                    <input type="file" id="file-b" hidden accept=".pdf">
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <button id="compare-btn" class="btn-primary" style="padding: 18px 60px;">Run Delta Analysis</button>
+        </div>
+
+        <div id="loading-state" class="hidden" style="text-align: center; margin-top: 40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #2563EB;"></i>
+            <p style="margin-top: 12px; color: #64748B; font-weight: 700;">Executing Delta Audit...</p>
+        </div>
+
+        <div id="comparison-result" class="hidden" style="margin-top: 60px;"></div>
+    </main>
+
+    <footer class="container-tight" style="padding: 60px 0; border-top: 1px solid var(--border); text-align: center;">
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+            Resume<span>Intel</span>
+        </div>
+        <p style="color: #64748B; font-size: 0.875rem;">© 2026 ResumeIntel AI. SOC2 Level 2 Compliant.</p>
+    </footer>
+
+    <script src="comparison.js"></script>
+</body>
+
+</html>
